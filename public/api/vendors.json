@@ -50,5 +50,88 @@
     { "id": "2419091-m8", "name": "Chicken Fried Rice", "price": 9, "category": "Rice", "popular": false, "available": true }
   ]
 }
+  ,
+  {
+  "id": "2329805-Kik-Foodie",
+  "name": "Kik Foodie",
+  "location": "Mahallah Asma, Block C",
+  "openHours": "8:00 am - 11:00 pm",
+  "isOpen": true,
+  "menu": [
+    {
+      "id": "2329805-m1",
+      "name": "Nasi Lemak",
+      "price": 5.5,
+      "category": "Food",
+      "popular": true,
+      "available": true,
+      "dailySpecial": true,
+      "specialEndsAt": "2027-11-01T23:59:59+08:00"
+    },
+    {
+      "id": "2329805-m2",
+      "name": "Chicken Chop",
+      "price": 12.9,
+      "category": "Food",
+      "popular": true,
+      "available": true,
+      "dailySpecial": false
+    },
+    {
+      "id": "2329805-m3",
+      "name": "Mee Goreng",
+      "price": 6.5,
+      "category": "Food",
+      "popular": false,
+      "available": true,
+      "dailySpecial": false
+    },
+    {
+      "id": "2329805-m4",
+      "name": "Teh Tarik",
+      "price": 2.5,
+      "category": "Drinks",
+      "popular": true,
+      "available": true,
+      "dailySpecial": false
+    },
+    {
+      "id": "2329805-m5",
+      "name": "Iced Chocolate",
+      "price": 4.5,
+      "category": "Drinks",
+      "popular": true,
+      "available": true,
+      "dailySpecial": false
+    },
+    {
+      "id": "2329805-m6",
+      "name": "Iced Lemon Tea",
+      "price": 3.5,
+      "category": "Drinks",
+      "popular": false,
+      "available": true,
+      "dailySpecial": false
+    },
+    {
+      "id": "2329805-m7",
+      "name": "Chocolate Cake",
+      "price": 5.0,
+      "category": "Dessert",
+      "popular": true,
+      "available": true,
+      "dailySpecial": false
+    },
+    {
+      "id": "2329805-m8",
+      "name": "Vanilla Ice Cream",
+      "price": 3.5,
+      "category": "Dessert",
+      "popular": false,
+      "available": true,
+      "dailySpecial": false
+    }
+  ]
+}
 ]
  
