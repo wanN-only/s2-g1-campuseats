@@ -1,5 +1,16 @@
 Firebase project ID: campuseats-2418507
 
+# CampusEats — Section 2 Group 1 (`s2-g1-campuseats`)
+
+## Group Members
+
+-
+-
+-
+-
+- **2419091** (Aznil) — Shop: `2419091-Mee-Tarik` | Feature: `favorites` (`src/features/favorites/`)
+
+
 # CampusEats: Week 5 starter (BICS 3301)
 
 The end-of-Week-5 CampusEats app: everything from Weeks 1–4 (custom hooks, cart context,
