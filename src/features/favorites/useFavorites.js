@@ -1,6 +1,6 @@
 // Feature: favorites
 // Owner: 2419091 (Aznil)
-// Custom hook to read and toggle a signed in student's favorite menu items in Firestore
+// Custom hook to read and toggle a signed-in student's favorite menu items in Firestore.
 
 import { useEffect, useState } from 'react'
 import {
@@ -63,8 +63,10 @@ export function useFavorites() {
     } else {
       await setDoc(ref, {
         userId: user.uid,
-        shopId: item.shopId || 'unknown-shop',
+        shopId: item.shopId || item.vendorId || 'unknown-shop',
+        vendorId: item.vendorId || item.shopId || 'unknown-shop',
         shopName: item.vendorName || '',
+        vendorOwnerUid: item.vendorOwnerUid ?? null,
         itemId: item.id,
         itemName: item.name,
         price: Number(item.price) || 0,

@@ -1,6 +1,6 @@
 // Feature: favorites
 // Owner: 2419091 (Aznil)
-// Page displaying all saved menu items across shops for the logged in user
+// Page displaying all saved menu items across shops for the logged-in user.
 
 import { Link } from 'react-router'
 import { useFavorites } from './useFavorites.js'
@@ -44,7 +44,9 @@ function FavoritesPage() {
                     category: fav.category,
                     description: fav.description,
                     available: fav.available,
+                    vendorId: fav.vendorId || fav.shopId,
                     vendorName: fav.shopName,
+                    vendorOwnerUid: fav.vendorOwnerUid ?? null,
                     shopId: fav.shopId,
                   })
                 }
