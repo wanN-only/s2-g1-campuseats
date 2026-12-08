@@ -28,10 +28,11 @@ function VendorPage() {
       <MenuList
         items={menu.map((item) => ({
           ...item,
+          shopId: id,
           vendorName: vendor.name,
           vendorOwnerUid: vendor.ownerUid ?? null,
-       }))}
-     />
+        }))}
+      />
     </section>
   )
 }

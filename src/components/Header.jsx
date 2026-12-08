@@ -6,7 +6,6 @@ function Header() {
   const { count } = useCart()
   const { user, role, logout } = useAuth()
   const navigate = useNavigate()
-  
 
   async function handleLogout() {
     await logout()
@@ -19,6 +18,7 @@ function Header() {
       <nav className="nav">
         <NavLink to="/" end>Vendors</NavLink>
         <NavLink to="/orders">My Orders</NavLink>
+        <NavLink to="/favorites">Favorites</NavLink>
         <NavLink to="/cart" className="cart">
           Cart <span className="badge">{count}</span>
         </NavLink>
@@ -30,9 +30,9 @@ function Header() {
         ) : (
           <NavLink to="/login">Log in</NavLink>
         )}
-      {role === 'vendor' && <NavLink to="/dashboard">Dashboard</NavLink>}
-      {role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
-      {role === 'student' && <NavLink to="/become-vendor">Sell food</NavLink>}
+        {role === 'vendor' && <NavLink to="/dashboard">Dashboard</NavLink>}
+        {role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
+        {role === 'student' && <NavLink to="/become-vendor">Sell food</NavLink>}
       </nav>
     </header>
   )

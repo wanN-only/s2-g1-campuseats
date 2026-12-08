@@ -1,5 +1,7 @@
+import FavoriteButton from '../features/favorites/FavoriteButton.jsx'
+
 // MenuItemCard gets one item through props and reports clicks upward through onAdd.
-function MenuItemCard({ item, onAdd }) {
+function MenuItemCard({ item, onAdd, isFavorite, onToggleFavorite }) {
   return (
     <article className="card menu-card">
       <div className="thumb" aria-hidden="true">
@@ -12,6 +14,13 @@ function MenuItemCard({ item, onAdd }) {
       <button className="btn" disabled={!item.available} onClick={() => onAdd(item)}>
         {item.available ? 'Add to cart' : 'Sold out'}
       </button>
+      {isFavorite && onToggleFavorite && (
+        <FavoriteButton
+          item={item}
+          isFavorite={isFavorite}
+          onToggle={onToggleFavorite}
+        />
+      )}
     </article>
   )
 }

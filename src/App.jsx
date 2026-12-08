@@ -15,6 +15,7 @@ import DashboardPage from './pages/DashboardPage.jsx'
 import AdminPage from './pages/AdminPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import SeedPage from './pages/SeedPage.jsx'
+import FavoritesPage from './features/favorites/FavoritesPage.jsx'
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
+                <Route path="favorites" element={<FavoritesPage />} />
                 <Route path="become-vendor" element={<BecomeVendorPage />} />
                 <Route path="seed" element={<SeedPage />} />
               </Route>
@@ -39,7 +41,7 @@ function App() {
                 <Route path="dashboard" element={<DashboardPage />} />
               </Route>
 
-               <Route element={<RoleRoute roles={['admin']} />}>
+              <Route element={<RoleRoute roles={['admin']} />}>
                 <Route path="admin" element={<AdminPage />} />
                 {import.meta.env.DEV && (
                   <Route path="seed" element={<SeedPage />} />
