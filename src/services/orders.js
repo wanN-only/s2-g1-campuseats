@@ -5,31 +5,71 @@ import { collection, doc, onSnapshot, query, where, serverTimestamp, writeBatch,
 export const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
 
 // One order per vendor in the cart, all in a single batch.
+
+// One order per vendor in the cart, all in a single batch.
 export async function placeOrders(user, cart, details) {
   const byVendor = new Map()
+
   for (const line of cart) {
     const lines = byVendor.get(line.item.vendorId) ?? []
     byVendor.set(line.item.vendorId, [...lines, line])
   }
+
   const batch = writeBatch(db)
+
   for (const [vendorId, lines] of byVendor) {
-    const ref = doc(collection(db, 'orders')) // new document, auto id
+    const ref = doc(collection(db, 'orders'))
+
+    // Calculate this vendor's original subtotal.
+    const subtotal = lines.reduce(
+      (sum, { item, qty }) => sum + item.price * qty,
+      0
+    )
+
+    // Apply the promotion only to its matching vendor.
+    const appliedPromo =
+      details.promo?.vendorId === vendorId
+        ? details.promo
+        : null
+
+    // Never allow a discount greater than the subtotal.
+    const discount = appliedPromo
+      ? Math.min(subtotal, Math.max(0, Number(appliedPromo.discount) || 0))
+      : 0
+
+    const finalTotal = subtotal - discount
+
     batch.set(ref, {
-    vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
-    studentUid: user.uid,
-    studentName: details.name,
-    mahallah: details.mahallah,
-    pickupTime: details.pickupTime,
-    vendorId,
-    vendorName: lines[0].item.vendorName,
-    items: lines.map(({ item, qty, note }) => ({ itemId: item.id, name: item.name, price:item.price, qty, note: note ?? '', })),
-    total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
-    status: 'Received',
-    createdAt: serverTimestamp(),
+      vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
+      studentUid: user.uid,
+      studentName: details.name,
+      mahallah: details.mahallah,
+      pickupTime: details.pickupTime,
+      vendorId,
+      vendorName: lines[0].item.vendorName,
+
+      items: lines.map(({ item, qty, note }) => ({
+        itemId: item.id,
+        name: item.name,
+        price: item.price,
+        qty,
+        note: note ?? '',
+      })),
+
+      subtotal,
+      discount,
+      promoCode: appliedPromo?.code ?? null,
+      promoId: appliedPromo?.id ?? null,
+      total: finalTotal,
+
+      status: 'Received',
+      createdAt: serverTimestamp(),
     })
   }
+
   await batch.commit()
 }
+
 export function subscribeToMyOrders(uid, onData, onError) {
  // TODO 3: const q = query(collection(db, 'orders'), where(...)) only this student's orders
  // Hint: the field is 'studentUid' and it must equal uid.
