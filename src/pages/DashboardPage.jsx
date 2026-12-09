@@ -5,6 +5,8 @@ import { subscribeToMyVendor, setVendorOpen } from '../services/vendors.js'
 import VendorOrders from '../components/VendorOrders.jsx'
 import MenuManager from '../components/MenuManager.jsx'
 import { Loading } from '../components/Status.jsx'
+import PromotionsManager from '../components/PromotionsManager.jsx'
+
 function DashboardPage() {
  const { user } = useAuth()
  const { data: vendor, loading } = useSubscription(subscribeToMyVendor, [user?.uid])
@@ -19,6 +21,10 @@ to="/become-vendor">Apply</Link>.</p>
 now</label>
  <VendorOrders ownerUid={user.uid} />
  <MenuManager vendorId={vendor.id} />
+ <PromotionsManager
+  vendorId={vendor.id}
+  ownerUid={user.uid}
+/>
  </section>
  )
 }
