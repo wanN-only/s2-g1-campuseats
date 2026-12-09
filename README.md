@@ -7,7 +7,7 @@ Firebase project ID: campuseats-2418507
 -
 -
 -
--
+-**2329805** (Anas Nazri) — Shop: `2329805-Kik-Foodie` | Feature: `Promotions (Feature #10)` (`src/components/PromotionsManager.jsx, src/services/promos.js`)
 - **2419091** (Aznil) — Shop: `2419091-Mee-Tarik` | Feature: `favorites` (`src/features/favorites/`)
 
 
