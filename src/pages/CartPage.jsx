@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
@@ -12,12 +13,17 @@ function CartPage() {
   const navigate = useNavigate()
   const [error, setError] = useState('')
 
+  // Identify whether the cart contains items from one vendor.
+  const vendorIds = [...new Set(cart.map((line) => line.item.vendorId))]
+  const promoVendorId = vendorIds.length === 1 ? vendorIds[0] : null
+
   async function handlePlaceOrder(details) {
     setError('')
+
     try {
-      await placeOrders(user, cart, details) // TODO 4
+      await placeOrders(user, cart, details)
       clearCart()
-      navigate('/orders') // move to another page from code, not from a click on a link
+      navigate('/orders')
     } catch (err) {
       setError(`Could not place the order: ${err.message}`)
     }
@@ -35,18 +41,32 @@ function CartPage() {
   return (
     <section>
       <h2 className="section-title">Your cart</h2>
+
       <div className="cart-layout">
         <div className="card">
           <ul className="cart-list">
             {cart.map((line) => (
-              <CartItem key={line.item.id} line={line} onChangeQty={changeQty} onRemove={removeFromCart} onChangeNote={changeNote} />
+              <CartItem
+                key={line.item.id}
+                line={line}
+                onChangeQty={changeQty}
+                onRemove={removeFromCart}
+                onChangeNote={changeNote}
+              />
             ))}
           </ul>
-          <p className="cart-total">Total: RM {total.toFixed(2)}</p>
+
+          <p className="cart-total">Subtotal: RM {total.toFixed(2)}</p>
         </div>
+
         <div>
           {error && <p className="field-error" role="alert">{error}</p>}
-          <CheckoutForm defaultName={user?.displayName ?? ''} onPlaceOrder={handlePlaceOrder} />
+
+          <CheckoutForm
+            onPlaceOrder={handlePlaceOrder}
+            vendorId={promoVendorId}
+            subtotal={total}
+          />
         </div>
       </div>
     </section>
