@@ -6,6 +6,7 @@ import VendorOrders from '../components/VendorOrders.jsx'
 import MenuManager from '../components/MenuManager.jsx'
 import { Loading } from '../components/Status.jsx'
 import PromotionsManager from '../components/PromotionsManager.jsx'
+import SurplusManager from '../features/surplus/SurplusManager.jsx'
 
 function DashboardPage() {
  const { user } = useAuth()
@@ -25,6 +26,7 @@ now</label>
   vendorId={vendor.id}
   ownerUid={user.uid}
 />
+ <SurplusManager vendor={vendor} ownerUid={user.uid} />
  </section>
  )
 }

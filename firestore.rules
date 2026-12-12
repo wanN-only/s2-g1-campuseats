@@ -2,6 +2,20 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // ── Helpers ──
+    // True when the signed-in user has role 'admin' in users/{uid}.
+    function isAdmin() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // True when the signed-in user owns the shop (vendors/{shopId}.ownerUid).
+    function shopOwner(shopId) {
+      return request.auth != null
+        && get(/databases/$(database)/documents/vendors/$(shopId)).data.ownerUid == request.auth.uid;
+    }
+
     // Base CampusEats collections
     match /vendors/{vendorId} {
       allow read: if true;
@@ -14,11 +28,55 @@ service cloud.firestore {
     }
 
     match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if request.auth != null
+        && (request.auth.uid == userId || isAdmin());
+      // New accounts always start as student.
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.role == 'student';
+      // Admin can change roles (approve vendors); users can edit their
+      // own profile but never their own role.
+      allow update: if isAdmin()
+        || (request.auth != null
+            && request.auth.uid == userId
+            && request.resource.data.role == resource.data.role);
     }
 
     match /orders/{orderId} {
       allow read, write: if request.auth != null;
+    }
+
+    // Feature: Promotions
+    match /promos/{promoId} {
+
+      // Students can read active promos.
+      // Vendors can read their own active and inactive promos.
+      allow read: if request.auth != null
+        && (
+          resource.data.active == true
+          || resource.data.ownerUid == request.auth.uid
+        );
+
+      // Only the actual owner of the vendor can create promos.
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.vendorId is string
+        && get(
+          /databases/$(database)/documents/vendors/$(request.resource.data.vendorId)
+        ).data.ownerUid == request.auth.uid;
+
+      // Owner can only change the active status.
+      allow update: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.vendorId == resource.data.vendorId
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['active'])
+        && request.resource.data.active is bool;
+
+      // Only the owner can delete their promo.
+      allow delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
     }
 
     // Feature: favorites owner 2419091
@@ -28,6 +86,26 @@ service cloud.firestore {
         && request.resource.data.userId == request.auth.uid
         && request.resource.data.shopId is string
         && request.resource.data.itemId is string;
+    }
+
+    // ── Feature: surplus · owner 2419671 ──
+    // Anyone can browse deals; only the shop's owner can post, change or remove them.
+    match /surplus/{dealId} {
+      allow read: if true;
+      allow create: if shopOwner(request.resource.data.shopId)
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.itemName is string
+        && request.resource.data.originalPrice is number
+        && request.resource.data.surplusPrice is number
+        && request.resource.data.surplusPrice > 0
+        && request.resource.data.surplusPrice < request.resource.data.originalPrice
+        && request.resource.data.quantity is int
+        && request.resource.data.quantity >= 0;
+      allow update: if shopOwner(resource.data.shopId)
+        && request.resource.data.shopId == resource.data.shopId
+        && request.resource.data.quantity is int
+        && request.resource.data.quantity >= 0;
+      allow delete: if shopOwner(resource.data.shopId);
     }
   }
 }
