@@ -3,7 +3,7 @@ import { useCart } from '../hooks/useCart.js'
 import { useFavorites } from '../features/favorites/useFavorites.js'
 
 // MenuList gets addToCart from context instead of an onAdd prop.
-function MenuList({ items }) {
+function MenuList({ items, orderingDisabled = false }) {
   const { addToCart } = useCart()
   const { isFavorite, toggleFavorite } = useFavorites()
 
@@ -18,6 +18,7 @@ function MenuList({ items }) {
           key={item.id}
           item={item}
           onAdd={addToCart}
+          orderingDisabled={orderingDisabled}
           isFavorite={isFavorite}
           onToggleFavorite={toggleFavorite}
         />
