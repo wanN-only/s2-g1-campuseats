@@ -10,6 +10,7 @@ import MenuManager from '../components/MenuManager.jsx'
 import ShopStatusBadge from '../components/ShopStatusBadge.jsx'
 import { Loading } from '../components/Status.jsx'
 import PromotionsManager from '../components/PromotionsManager.jsx'
+import SurplusManager from '../features/surplus/SurplusManager.jsx'
 
 function DashboardPage() {
  const { user } = useAuth()
@@ -78,6 +79,7 @@ to="/become-vendor">Apply</Link>.</p>
   vendorId={vendor.id}
   ownerUid={user.uid}
 />
+ <SurplusManager vendor={vendor} ownerUid={user.uid} />
  </section>
  )
 }

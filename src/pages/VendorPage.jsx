@@ -5,6 +5,7 @@ import { getShopStatus } from '../utils/shopStatus.js'
 import MenuList from '../components/MenuList.jsx'
 import ShopStatusBadge from '../components/ShopStatusBadge.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import ShopSurplus from '../features/surplus/ShopSurplus.jsx'
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
@@ -42,6 +43,7 @@ function VendorPage() {
           This shop is currently closed. You can add items again during its opening hours.
         </p>
       )}
+      <ShopSurplus shopId={id} />
       <MenuList
         orderingDisabled={!isOpenNow}
         items={menu.map((item) => ({
