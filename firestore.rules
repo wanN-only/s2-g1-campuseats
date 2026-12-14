@@ -123,6 +123,6 @@ service cloud.firestore {
       && resource.data.userId == request.auth.uid
       && request.resource.data.userId == request.auth.uid;
     }
-    
+    // Feature: Promotions - owner 2329805
   }
 }
