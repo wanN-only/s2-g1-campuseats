@@ -5,7 +5,7 @@ import { subscribeToMyVendor, setVendorOpen } from '../services/vendors.js'
 import VendorOrders from '../components/VendorOrders.jsx'
 import MenuManager from '../components/MenuManager.jsx'
 import { Loading } from '../components/Status.jsx'
-import PromotionsManager from '../components/PromotionsManager.jsx'
+import PromotionsManager from '../features/promotions/PromotionsManager.jsx'
 
 function DashboardPage() {
  const { user } = useAuth()
