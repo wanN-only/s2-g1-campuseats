@@ -10,7 +10,6 @@ import MenuManager from '../components/MenuManager.jsx'
 import ShopStatusBadge from '../components/ShopStatusBadge.jsx'
 import { Loading } from '../components/Status.jsx'
 import PromotionsManager from '../features/promotions/PromotionsManager.jsx'
-import SurplusManager from '../features/surplus/SurplusManager.jsx'
 
 function DashboardPage() {
   const { user } = useAuth()
@@ -67,7 +66,6 @@ function DashboardPage() {
       <VendorOrders ownerUid={user.uid} />
       <MenuManager vendorId={vendor.id} />
       <PromotionsManager vendorId={vendor.id} ownerUid={user.uid} />
-      <SurplusManager vendor={vendor} ownerUid={user.uid} />
     </section>
   )
 }
