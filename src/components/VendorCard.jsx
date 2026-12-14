@@ -1,7 +1,8 @@
 import { Link } from 'react-router'
+import ShopStatusBadge from './ShopStatusBadge.jsx'
 
 // VendorCard is now a link to /vendor/:id instead of a button that sets state.
-function VendorCard({ vendor }) {
+function VendorCard({ vendor, now }) {
   return (
     <Link to={`/vendor/${vendor.id}`} className="card vendor-card">
       <div className="thumb" aria-hidden="true">
@@ -10,10 +11,8 @@ function VendorCard({ vendor }) {
       <div>
         <h3>{vendor.name}</h3>
         <p className="muted">{vendor.location}</p>
-        <p className="muted">Open: {vendor.openHours}</p>
-        <span className={vendor.isOpen ? 'status open' : 'status closed'}>
-          {vendor.isOpen ? 'Open now' : 'Closed'}
-        </span>
+        <p className="muted">Hours: {vendor.openHours}</p>
+        <ShopStatusBadge vendor={vendor} now={now} />
       </div>
     </Link>
   )

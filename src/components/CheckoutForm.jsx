@@ -19,7 +19,7 @@ function validate(values) {
   return errors
 }
 
-function CheckoutForm({ onPlaceOrder, vendorId, subtotal }) {
+function CheckoutForm({ onPlaceOrder, vendorId, subtotal, disabled = false }) {
   const [values, setValues] = useState({
     name: '',
     mahallah: '',
@@ -82,6 +82,7 @@ function CheckoutForm({ onPlaceOrder, vendorId, subtotal }) {
 
   function handleSubmit(event) {
     event.preventDefault()
+    if (disabled) return
 
     const found = validate(values)
     setErrors(found)
@@ -153,7 +154,7 @@ function CheckoutForm({ onPlaceOrder, vendorId, subtotal }) {
       <p>Discount: RM {discount.toFixed(2)}</p>
       <strong>Total: RM {finalTotal.toFixed(2)}</strong>
 
-      <button type="submit" className="btn">Place order</button>
+      <button type="submit" className="btn" disabled={disabled}>Place order</button>
     </form>
   )
 }
