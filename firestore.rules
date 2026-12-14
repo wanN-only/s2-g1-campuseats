@@ -112,5 +112,17 @@ service cloud.firestore {
         && request.resource.data.quantity >= 0;
       allow delete: if shopOwner(resource.data.shopId);
     }
+
+    // Feature: notes owner 2418507
+    match /notes/{noteId} {
+      allow read, delete: if request.auth != null
+      && resource.data.userId == request.auth.uid;
+      allow create: if request.auth != null
+      && request.resource.data.userId == request.auth.uid;
+      allow update: if request.auth != null
+      && resource.data.userId == request.auth.uid
+      && request.resource.data.userId == request.auth.uid;
+    }
+    
   }
 }
