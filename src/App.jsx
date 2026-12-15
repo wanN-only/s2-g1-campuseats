@@ -16,6 +16,7 @@ import AdminPage from './pages/AdminPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import SeedPage from './pages/SeedPage.jsx'
 import FavoritesPage from './features/favorites/FavoritesPage.jsx'
+import SurplusPage from './features/surplus/SurplusPage.jsx'
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
               <Route path="vendor/:id" element={<VendorPage />} />
               <Route path="login" element={<LoginPage />} />
               <Route path="register" element={<RegisterPage />} />
+              <Route path="surplus" element={<SurplusPage />} />
               {/* Everything inside ProtectedRoute needs a signed-in user */}
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />

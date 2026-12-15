@@ -1,12 +1,13 @@
+// Feature: Kik Foodie Promotions - 2329805
 
 import { useState } from 'react'
-import { useSubscription } from '../hooks/useSubscription.js'
+import { useSubscription } from '../../hooks/useSubscription.js'
 import {
   subscribeToPromos,
   createPromo,
   setPromoActive,
   deletePromo,
-} from '../services/promos.js'
+} from '../../services/promos.js'
 
 const EMPTY = {
   code: '',
