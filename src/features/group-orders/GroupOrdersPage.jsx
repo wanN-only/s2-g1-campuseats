@@ -1,3 +1,6 @@
+// Feature: group-orders · owner 2415575
+// Firestore service for group orders (groupOrders/{id} and its items).
+
 import { useEffect, useState } from 'react'
 import { useAuth } from '../../hooks/useAuth.js'
 import {
