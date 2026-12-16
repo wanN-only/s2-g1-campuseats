@@ -17,6 +17,7 @@ import NotFoundPage from './pages/NotFoundPage.jsx'
 import SeedPage from './pages/SeedPage.jsx'
 import FavoritesPage from './features/favorites/FavoritesPage.jsx'
 import SurplusPage from './features/surplus/SurplusPage.jsx'
+import GroupOrdersPage from './features/group-orders/GroupOrdersPage.jsx'
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
                 <Route path="favorites" element={<FavoritesPage />} />
+                <Route path="group-orders" element={<GroupOrdersPage />} />
                 <Route path="become-vendor" element={<BecomeVendorPage />} />
                 <Route path="seed" element={<SeedPage />} />
               </Route>
@@ -49,6 +51,7 @@ function App() {
                   <Route path="seed" element={<SeedPage />} />
                 )}
               </Route>
+
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>

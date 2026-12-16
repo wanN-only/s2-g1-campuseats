@@ -212,5 +212,6 @@ match /groupOrders/{orderId} {
       && request.resource.data.userId == request.auth.uid;
     }
     // Feature: Promotions - owner 2329805
+
   }
 }

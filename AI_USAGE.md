@@ -26,3 +26,12 @@
 - **My Work:** Chose the order notes feature (`2418507-[name]`): students add a note to [each item / the whole order] in the cart, and it is saved with the order and shown to [students / vendors]. Files in `src/features/notes/` (`CartItem.jsx`, `CartPage.jsx`, `CartProvider.jsx`, `orders.js`, `OrdersPage.jsx`).
 - **AI Assistance:** Used Claude to write a `notes` security rule, merge the group's Firestore rules after a publish overwrote newer ones, and troubleshoot Firebase deploy and Git pull errors. 
 - **Verification:** Ran `npm run lint` and `npm run build`. Tested as a student: added a note, checked out and saw it on the order. Tested as [vendor]: [checked the note that comes with order in the dashboard page].
+
+## 2415575 (Afiq Malek) - Feature: 'Group-Orders'
+
+- **Tool Used:** Gemini and Github Copilot
+- **My Work:** Built the `group-orders` feature for CampusEats (s2-g1-campuseats). Created the Group Orders UI components and Firestore service files inside `src/features/group-orders/`, added the `/group-orders` route in `src/main.jsx`, added the navigation link in `src/components/Header.jsx`, and updated `src/index.css` for styling. Also configured firestore.rules so only authenticated group members can read and update shared group order rooms.
+
+- **AI Assistance:** Used Gemini for overall feature planning, generating the React components and Firestore service functions, configuring Firestore security rules, and guiding the Git branching, conflict resolution, and Pull Request workflow. Used GitHub Copilot in VS Code to help debug code issues and refine local edits.
+
+- **Verification:** Manually tested creating a Group Order room locally on http://localhost:5173/group-orders, confirmed invite code generation and Firestore data saving without permission errors, resolved the `Header.jsx` merge conflict with main, and pushed the completed branch to `feature-group-orders-v2`.

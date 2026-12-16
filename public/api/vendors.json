@@ -132,6 +132,79 @@
       "dailySpecial": false
     }
   ]
-}
+},
+{
+"id": "2415575_mawarcafe",
+		"name": "Mawar Cafe",
+		"location": "Mahallah Sheikh Humaid, Blok A",
+		"openHours": "8:00 pm - 3:00 am",
+		"isOpen": true,
+		"menu": [
+			{
+        		"id": "2415575_m1",
+       			"name": "Classic Beef Lasagna",
+        		"description": "Slow-cooked minced beef layered with pasta sheets, rich tomato ragu, and melted mozzarella.",
+        		"price": 24.90,
+        		"category": "Pasta & Lasagna",
+        		"available": true
+      		},
+      		{
+        		"id": "2415575_m2",
+        		"name": "Creamy Chicken Mushroom Lasagna",
+        		"description": "Tender chicken bits and button mushrooms baked in a rich white béchamel and cheesy glaze.",
+        		"price": 23.90,
+        		"category": "Pasta & Lasagna",
+        		"available": true
+      		},
+      		{
+      		  	"id": "2415575_m3",
+        		"name": "Truffle Carbonara Spaghetti",
+        		"description": "Spaghetti tossed in a velvety cream sauce with crispy beef bacon, mushrooms, and a hint of truffle oil.",
+        		"price": 26.90,
+        		"category": "Pasta & Lasagna",
+        		"available": true
+      		},
+      		{
+        		"id": "2415575_m4",
+        		"name": "Spicy Smoked Duck Aglio Olio",
+        		"description": "Spaghetti sautéed in olive oil, garlic, chili flakes, topped with tender sliced smoked duck.",
+        		"price": 22.90,
+        		"category": "Pasta & Lasagna",
+        		"available": true
+      		},
+      		{
+       			"id": "2415575_m5",
+        		"name": "Seafood Marinara Spaghetti",
+        		"description": "Juicy prawns and squid cooked in a tangy homemade basil tomato tomato sauce.",
+        		"price": 27.90,
+        		"category": "Pasta & Lasagna",
+      	  		"available": true
+     		},
+      		{
+        		"id": "2415575_m6",
+        		"name": "Pesto Grilled Chicken Fettuccine",
+        		"description": "Fettuccine pasta tossed in fresh fragrant basil pesto topped with sliced grilled chicken breast.",
+        		"price": 23.90,
+       	 		"category": "Pasta & Lasagna",
+        		"available": true
+      		},
+      		{
+        		"id": "2415575_m7",
+        		"name": "Salted Egg Prawn Pasta",
+        		"description": "Fusion spaghetti coated in a rich, creamy salted egg yolk sauce with curry leaves and chili padi.",
+        		"price": 25.90,
+        		"category": "Pasta & Lasagna",
+        		"available": true
+      		},
+      		{
+        		"id": "2415575_m8",
+        		"name": "Spinach & Ricotta Cannelloni",
+        		"description": "Rolled pasta tubes stuffed with spinach and ricotta cheese, baked under marinara and parmesan.",
+        		"price": 21.90,
+        		"category": "Pasta & Lasagna",
+        		"available": true
+      		}
+		]
+  }
 ]
  
