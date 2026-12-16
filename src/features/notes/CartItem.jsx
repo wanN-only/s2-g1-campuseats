@@ -1,3 +1,4 @@
+//Feature: notes . owner 2418507
 // One row in the cart. It shows data and reports button clicks upward; it owns no state.
 function CartItem({ line, onChangeQty, onRemove, onChangeNote }) {
   const { item, qty } = line
