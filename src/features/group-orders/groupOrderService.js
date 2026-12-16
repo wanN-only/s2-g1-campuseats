@@ -1,3 +1,6 @@
+// Feature: group-orders · owner 2415575
+// Firestore service for group orders (groupOrders/{id} and its items).
+
 import { db } from '../../firebase.js'
 import {
   addDoc,
