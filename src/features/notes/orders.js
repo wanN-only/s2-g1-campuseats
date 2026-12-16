@@ -1,4 +1,4 @@
-
+//Feature: notes . owner 2418507
 import { db } from '../firebase.js'
 import { collection, doc, onSnapshot, query, where, serverTimestamp, writeBatch, updateDoc, deleteDoc } from 'firebase/firestore'
 
