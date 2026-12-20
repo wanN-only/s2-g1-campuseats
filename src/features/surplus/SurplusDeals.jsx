@@ -32,6 +32,10 @@ function SurplusDeals({ deals, showShop = false }) {
         const off = Math.round((1 - deal.surplusPrice / deal.originalPrice) * 100)
         return (
           <article key={deal.id} className="card menu-card">
+            {deal.photoUrl && (
+              <img src={deal.photoUrl} alt={deal.itemName} loading="lazy"
+                style={{ width: '100%', height: 140, objectFit: 'cover', borderRadius: 8 }} />
+            )}
             <p className="tag">Surplus · {off}% off</p>
             {showShop && (
               <p className="muted">

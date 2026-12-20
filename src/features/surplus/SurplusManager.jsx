@@ -13,7 +13,9 @@ import {
   todayAt,
 } from './surplus.js'
 
-const EMPTY = { itemName: '', originalPrice: '', surplusPrice: '', quantity: '', pickupUntil: '' }
+const EMPTY = {
+  itemName: '', originalPrice: '', surplusPrice: '', quantity: '', pickupUntil: '', photoUrl: '',
+}
 
 function SurplusManager({ vendor, ownerUid }) {
   const { data: deals } = useSubscription(subscribeToShopSurplus, [vendor.id], [])
@@ -37,6 +39,9 @@ function SurplusManager({ vendor, ownerUid }) {
     if (!Number.isInteger(qty) || qty < 1) return setError('Portions must be a whole number, at least 1.')
     if (!values.pickupUntil) return setError('Choose a pick-up time.')
     if (todayAt(values.pickupUntil) <= new Date()) return setError('Pick-up time must be later today.')
+    if (values.photoUrl.trim() && !values.photoUrl.trim().startsWith('https://')) {
+      return setError('Photo link must start with https://')
+    }
 
     try {
       await createSurplus(vendor, ownerUid, values)
@@ -81,6 +86,10 @@ function SurplusManager({ vendor, ownerUid }) {
         <label htmlFor="surplus-until">Pick up by (today)</label>
         <input id="surplus-until" name="pickupUntil" type="time"
           value={values.pickupUntil} onChange={handleChange} />
+
+        <label htmlFor="surplus-photo">Photo link (optional)</label>
+        <input id="surplus-photo" name="photoUrl" type="url" placeholder="https://..."
+          value={values.photoUrl} onChange={handleChange} />
 
         {error && <p className="field-error" role="alert">{error}</p>}
         {message && <p className="success">{message}</p>}
