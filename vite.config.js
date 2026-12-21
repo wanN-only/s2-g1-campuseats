@@ -31,6 +31,18 @@ export default defineConfig({
         navigateFallback: '/index.html', // app shell for every route
         runtimeCaching: [
           // each member adds their own block here, with the comment line
+          // Feature: favorites: owner 2419091
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/favorites'),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'favorites-cache',
+              expiration: {
+                maxEntries: 50,
+                maxAgeSeconds: 60 * 60 * 24,
+              },
+            },
+          },
         ],
       },
     }),
