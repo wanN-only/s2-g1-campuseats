@@ -32,6 +32,19 @@ export default defineConfig({
         runtimeCaching: [
           // each member adds their own block here, with the comment line
 
+          // Feature: favorites: owner 2419091
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/favorites'),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'favorites-cache',
+              expiration: {
+                maxEntries: 50,
+                maxAgeSeconds: 60 * 60 * 24,
+              },
+            },
+          },
+
           // ── Feature: surplus · owner 2419671 ──
           // Surplus deal photos (image links, any host): served from the cache
           // first, so deals seen online still show their photos offline.
