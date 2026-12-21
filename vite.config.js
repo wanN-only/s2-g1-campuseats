@@ -31,6 +31,21 @@ export default defineConfig({
         navigateFallback: '/index.html', // app shell for every route
         runtimeCaching: [
           // each member adds their own block here, with the comment line
+
+          // ── Feature: surplus · owner 2419671 ──
+          // Surplus deal photos (image links, any host): served from the cache
+          // first, so deals seen online still show their photos offline.
+          // The deal data itself comes from Firestore's offline cache.
+          {
+            urlPattern: ({ request, url }) =>
+              request.destination === 'image' && url.origin !== self.location.origin,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'surplus-photos',
+              expiration: { maxEntries: 60, maxAgeSeconds: 7 * 24 * 60 * 60 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
         ],
       },
     }),

@@ -54,6 +54,8 @@ export function createSurplus(vendor, ownerUid, values) {
     surplusPrice: Number(values.surplusPrice),
     quantity: Number(values.quantity),
     availableUntil: todayAt(values.pickupUntil),
+    // Optional photo link (no uploads); the service worker caches it for offline.
+    photoUrl: values.photoUrl?.trim() || null,
     createdAt: serverTimestamp(),
   })
 }
