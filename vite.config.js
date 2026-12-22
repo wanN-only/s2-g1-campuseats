@@ -32,6 +32,12 @@ export default defineConfig({
         runtimeCaching: [
           // each member adds their own block here, with the comment line
 
+          // Feature: order notes · owner 2418507
+          // No runtimeCaching route needed. Notes are saved inside the order
+          // document in Firestore, so they are cached by Firestore's own offline
+          // cache (persistentLocalCache in src/firebase.js), not by a URL route.
+          // The cart page itself opens offline through the precached app shell.
+
           // Feature: favorites: owner 2419091
           {
             urlPattern: ({ url }) => url.pathname.startsWith('/favorites'),
