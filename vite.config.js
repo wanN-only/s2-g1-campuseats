@@ -65,6 +65,23 @@ export default defineConfig({
               cacheableResponse: { statuses: [0, 200] },
             },
           },
+
+	// Feature: promotions · owner 2329805
+       // Cache vendor dashboard navigation for offline access.
+          {
+            urlPattern: ({ request, url }) =>
+              request.mode === 'navigate' &&
+              url.pathname === '/dashboard',
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'promotions-dashboard',
+              networkTimeoutSeconds: 3,
+              expiration: {
+                maxEntries: 1,
+                maxAgeSeconds: 24 * 60 * 60,
+              },
+            },
+          },
         ],
       },
     }),
